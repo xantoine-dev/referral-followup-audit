@@ -1,0 +1,4 @@
+contact_id,referral_id,contact_on,reason
+c07,D,2025-04-30,before referral
+c08,X,2025-05-07,unknown referral
+c09,D,2025-07-01,after cutoff

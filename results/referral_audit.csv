@@ -1,0 +1,6 @@
+referral_id,referred_on,first_reached_on,days_to_contact,eligible,outcome
+A,2025-05-01,2025-05-03,2,True,on time
+B,2025-05-01,2025-05-31,30,True,on time
+C,2025-05-01,2025-06-01,31,True,late
+D,2025-05-01,,,True,no contact
+E,2025-06-15,2025-06-16,1,False,window open

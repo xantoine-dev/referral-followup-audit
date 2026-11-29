@@ -1,0 +1,10 @@
+contact_id,referral_id,contact_on,disposition
+c01,A,2025-05-03,reached
+c02,A,2025-05-05,reached
+c03,B,2025-05-31,reached
+c04,C,2025-06-01,reached
+c05,E,2025-06-16,reached
+c06,D,2025-05-03,left_message
+c07,D,2025-04-30,reached
+c08,X,2025-05-07,reached
+c09,D,2025-07-01,reached
