@@ -4,7 +4,26 @@
 
 ## Reproduce it
 
-Run `bash verify.sh` with [uv](https://docs.astral.sh/uv/). The lock file pins the Python packages. First use downloads them if absent. To change the question, run `uv run --frozen --python 3.12 python audit.py --window 14 --out results/14-day`. At the same cutoff this yields **2/5**. B becomes late and E becomes eligible, so the numerator stays two even though its members change.
+Run `bash verify.sh` with [uv](https://docs.astral.sh/uv/). The lock file pins the Python packages. First use downloads them if absent.
+
+## What changes with a shorter follow-up window?
+
+| Window at the June 30 cutoff | Eligible referrals | On time | Rate |
+| --- | ---: | --- | ---: |
+| 30 days | 4 | A and B | 50% |
+| 14 days | 5 | A and E | 40% |
+
+B first received contact on day 30, exactly on the longer deadline. E received contact on day 1, but only 15 days had elapsed since its referral. Shortening the window brings E into the eligible cohort and moves B to late. A manager comparing just the two on-time counts would miss both changes.
+
+Rebuild the 14-day case in a temporary directory and inspect the rows alongside the [30-day audit](results/referral_audit.csv).
+
+```sh
+out=$(mktemp -d)
+uv run --frozen --python 3.12 python audit.py --window 14 --out "$out"
+cat "$out/referral_audit.csv"
+```
+
+## How the audit counts referrals
 
 The unit is one referral, even when the same referral has several successful contacts. Eligibility requires a full window as of the cutoff. Any successful contact from referral day through the final day counts. A voicemail is an attempt. A contact before its referral, after the cutoff or linked to an unknown ID appears in the exceptions ledger and cannot qualify. Timing uses calendar dates. For historical as-known-at reporting, a real source would also need the time each event was entered.
 
